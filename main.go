@@ -69,6 +69,7 @@ func controlGroup() {
 	err := os.Mkdir(filepath.Join(pids, "josh"), 0755)
 	if err != nil && !os.IsExist(err) {
 		panic(err)
+	}
 
 	os.WriteFile(filepath.Join(pids, "josh/pids.max"), []byte("20"), 0700) // Sets limit to 20 procs
 
